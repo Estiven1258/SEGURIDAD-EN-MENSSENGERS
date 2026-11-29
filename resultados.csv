@@ -1,0 +1,10 @@
+id_prueba,algoritmo,propiedad,descripcion,esperado,obtenido,estado,comentario
+A1-01,A1,determinismo,Misma cadena e índice producen la misma clave,misma clave,misma clave,OK,
+A1-02,A1,unicidad,10 claves de mensaje distintas,10 claves distintas,10 claves distintas,OK,
+A1-03,A1,cifrado,Cifrar y descifrar 10 mensajes,10/10 correctos,10/10 correctos,OK,
+A1-04,A1,borrado,Clave usada y luego borrada no se recupera,no recuperable,no recuperable,OK,Clave y cadena anterior sobrescritas con ceros; HKDF es unidireccional. Limite: Python puede dejar copias temporales en memoria.
+A2-01,A2,descifrado,Descifrar los 6 mensajes,6/6 correctos,6/6 correctos,OK,
+A2-02,A2,integridad,Un byte alterado del ciphertext,rechazado,rechazado,OK,Estado intacto tras el rechazo: True
+A2-03,A2,repetición,Mensaje reenviado,rechazado,rechazado,OK,"4/4 repeticiones rechazadas (m3, m1, m4, m6)"
+A2-04,A2,forward secrecy,Estado robado tras mensaje 3 no descifra mensaje 1,no descifrable,no descifrable,OK,Probado con el estado de Alice y de Bob tras m3; control con estado inicial: m1 si se descifra.
+A2-05,A2,post-compromise,Estado robado antes del cambio de dirección no descifra tras él,no descifrable,no descifrable,OK,"Estado de Alice robado tras m3. m4 si es descifrable (se cifro con claves que el atacante ya conocia); m5 y m6, posteriores al nuevo par X25519 de Alice, no."
